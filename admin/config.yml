@@ -5,7 +5,7 @@ backend:
   base_url: https://website-3zj.pages.dev  # 你截图里的临时地址，如 https://website-3zj.pages.dev
   auth_endpoint: api/auth
 
-media_folder: "images/uploads"   # 图片上传后存放在仓库中的路径
+media_folder: "static/images/uploads"   # 图片上传后存放在仓库中的路径
 public_folder: "/images/uploads" # 图片在网站上的公开访问路径
 
 collections:
