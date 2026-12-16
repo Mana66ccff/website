@@ -1,5 +1,5 @@
 baseURL: "https://corporio.onrender.com/"
-languageCode: en-us
+locale: en-us
 disableAliases: true
 disableHugoGeneratorInject: false
 enableEmoji: true
