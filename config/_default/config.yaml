@@ -30,10 +30,6 @@ outputFormats:
     baseName: _headers
     isPlainText: true
     notAlternative: true
-caches:
-  getjson:
-    dir: ":cacheDir/:project"
-    maxAge: 10s
 sitemap:
   changefreq: weekly
   filename: sitemap.xml
