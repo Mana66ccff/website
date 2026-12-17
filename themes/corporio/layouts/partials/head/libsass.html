@@ -1,11 +1,11 @@
 {{ $css := "" }}
+{{ $options := (dict "targetPath" "main.css" "transpiler" "dartsass" "outputStyle" "compressed" "includePaths" (slice "node_modules" "assets/scss") "enableSourceMap" true) }}
 {{ if eq (hugo.Environment) "development" -}}
-  {{ $options := (dict "targetPath" "main.css" "transpiler" "dartsass" "enableSourceMap" true "includePaths" (slice "node_modules" "static")) -}}
-  {{ $css = resources.Get . | toCSS $options | resources.Fingerprint "sha512" -}}
+  {{ $options = (dict "targetPath" "main.css" "transpiler" "dartsass" "includePaths" (slice "node_modules" "assets/scss") "enableSourceMap" true) }}
 {{ else -}}
-  {{ $options := (dict "targetPath" "main.css" "transpiler" "dartsass" "outputStyle" "compressed" "includePaths" (slice "node_modules" "static")) -}}
-  {{ $css = resources.Get . | toCSS $options | postCSS (dict "config" "config/postcss.config.js") | resources.Fingerprint "sha512" -}}
+  {{ $options = (dict "targetPath" "main.css" "transpiler" "dartsass" "outputStyle" "compressed" "includePaths" (slice "node_modules" "assets/scss")) }}
 {{ end -}}
+{{ $css = resources.Get "scss/app.scss" | resources.ToCSS $options | resources.Fingerprint "sha512" -}}
 <link
   rel="stylesheet"
   href="{{ $css.Permalink | relURL }}"
