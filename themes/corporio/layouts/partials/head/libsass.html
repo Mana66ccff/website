@@ -1,8 +1,0 @@
-{{ $css := "" }}
-{{ $options := (dict "targetPath" "main.css" "transpiler" "libsass" "outputStyle" "compressed" "includePaths" (slice "node_modules" "static")) }}
-{{ $css = resources.Get . | toCSS $options | resources.Fingerprint "sha512" -}}
-<link
-  rel="stylesheet"
-  href="{{ $css.Permalink | relURL }}"
-  integrity="{{ $css.Data.Integrity }}"
-  crossorigin="anonymous" />
