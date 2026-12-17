@@ -1,0 +1,16 @@
+{{- $paginator := .Paginator -}}
+{{- if gt $paginator.TotalPages 1 -}}
+<ul class="pagination">
+  {{- if $paginator.HasPrev -}}
+    <li class="page-item"><a href="{{ $paginator.Prev.URL }}">«</a></li>
+  {{- end -}}
+  {{- range $paginator.Pagers -}}
+    <li class="page-item {{ if eq . $paginator }}active{{ end }}">
+      <a href="{{ .URL }}">{{ .PageNumber }}</a>
+    </li>
+  {{- end -}}
+  {{- if $paginator.HasNext -}}
+    <li class="page-item"><a href="{{ $paginator.Next.URL }}">»</a></li>
+  {{- end -}}
+</ul>
+{{- end -}}
